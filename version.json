@@ -1,13 +1,13 @@
 {
   "unsloth": {
-    "rev": "b9c396ac9786468fb6340f3d7b1b733f82bc63ec",
-    "hash": "sha256-VwsCmGd067/qasLcER+GIWytHyWgrREzzH8IEUZCgaU=",
-    "version": "2026.12.3-unstable-2026-12-06"
+    "rev": "6290ba562ceaf18ff725c1da8b1d67b449101827",
+    "hash": "sha256-YXV0BgJzGV9z7ZrXAO3rKnM5p44DLcXASzZYdsJxQMQ=",
+    "version": "2026.12.4-unstable-2026-12-07"
   },
   "unsloth-zoo": {
-    "rev": "b851cba67cad18c075d0c594a204be7e08512fc7",
-    "hash": "sha256-vp7cc7iovcESTfcTjSenxMObKqvFlV9LXhmIGbTEtH0=",
-    "version": "2026.12.2-unstable-2026-12-06"
+    "rev": "4a5374a1b54d0066884912c03a06c711d83e342c",
+    "hash": "sha256-CRRVcUk9WuAMzv10aPp5vL20pDaLwqyhaf5g4HBcuig=",
+    "version": "2026.12.3-unstable-2026-12-07"
   },
-  "date": "2026-12-06"
+  "date": "2026-12-07"
 }
