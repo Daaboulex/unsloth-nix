@@ -1,5 +1,8 @@
 {
   "package": "unsloth-nix",
+  "alsoInNixpkgs": {
+    "python3": "A Python environment with Unsloth and Unsloth Zoo from their main branches, newer than the tagged release in nixpkgs."
+  },
   "description": "Unsloth (git main) packaged for NixOS - CPU/CUDA/ROCm LoRA fine-tuning envs, overlay, module, demo",
   "topics": [
     "nix",
