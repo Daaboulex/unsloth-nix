@@ -27,9 +27,6 @@ let
       // cfg;
     };
 
-  # The fine-tuning stack. xformers + bitsandbytes are pulled in transitively by
-  # `unsloth` regardless; they are listed here so the env exposes them directly
-  # for `import xformers` / `python -m bitsandbytes` on the CUDA/CPU paths.
   pyStack = ps: [
     ps.unsloth
     ps.unsloth-zoo

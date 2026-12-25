@@ -5,7 +5,7 @@ to use it.
 
 ## Why it follows main
 
-`nixpkgs` ships `python3Packages.unsloth`, but it tracks the PyPI release and
+`nixpkgs` ships `python3Packages.unsloth`, but it builds a tagged release and
 lags upstream by weeks, and Unsloth iterates fast: new model support, kernels
 and bug fixes land on `main` constantly. This flake follows `main` for the two
 pure-Python Unsloth packages and takes the rest of the dependency stack (torch,
@@ -19,7 +19,7 @@ for CI and updates.
 | | |
 |---|---|
 | Project | <https://github.com/unslothai/unsloth> and [unsloth-zoo](https://github.com/unslothai/unsloth-zoo) |
-| License | unsloth: Apache-2.0. unsloth-zoo: LGPL-3.0-or-later. This packaging: MIT |
+| License | unsloth: Apache-2.0 and AGPL-3.0-only. unsloth-zoo: LGPL-3.0-or-later, AGPL-3.0-only and MIT. This packaging: MIT |
 | Tracked | Git HEAD (`main`) of both repositories |
 
 The pinned commits, source hashes and versions are the single source of truth
@@ -27,7 +27,7 @@ in [version.json](../version.json).
 
 ## What differs from nixpkgs
 
-Three things differ from the nixpkgs packages.
+Four things differ from the nixpkgs packages.
 
 `accelerate` is rebuilt with its tests off, so it and every package that
 depends on it build from source. The packages that do not depend on it are the
@@ -36,7 +36,11 @@ multi-process Gloo races in two CUDA environment builds on 2026-06-10, and a
 numerically fragile gradient-sync assertion in `test_sync.py` on 2026-06-18.
 None of `accelerate`'s code is changed.
 
-`unsloth-zoo` gains `einops` as a dependency.
+`unsloth` skips its torchvision version check unless
+`UNSLOTH_SKIP_TORCHVISION_CHECK=0` is set.
+
+Both packages are built with `CUDA_VISIBLE_DEVICES=-1`, because their import
+check refuses on a build host with a GPU driver loaded.
 
 `overlays.default` also applies every temporary nixpkgs fix under `overlays/`.
 
@@ -52,11 +56,7 @@ from. It relaxes the pins `main` moves ahead of nixpkgs and skips the build's
 dependency check. The `meta` of both packages, their license included, is
 inherited from nixpkgs.
 
-nixpkgs' `dont-require-unsloth.patch` for `unsloth-zoo` is cut against the PyPI
-release and does not apply to `main`. The overlay drops it and makes the same
-change with a substitution that does not depend on position or indentation.
-
-nixpkgs' own `postPatch` is kept, with its build-system unpin made quiet, since
+nixpkgs' own `postPatch` is kept, with its build-system unpin dropped, since
 `main` moves those pins. The overlay fails to evaluate, with a message, the day
 nixpkgs stops unpinning that way.
 

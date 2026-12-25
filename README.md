@@ -5,7 +5,7 @@ LLMs, packaged as a Nix flake. It follows the `main` branch of `unsloth` and
 [`unsloth-zoo`](https://github.com/unslothai/unsloth-zoo) and takes the rest of
 the stack, PyTorch, Transformers, PEFT and TRL among it, from nixpkgs. It is
 for people who want a newer Unsloth than `python3Packages.unsloth` in nixpkgs,
-which tracks the PyPI release.
+which builds a tagged release.
 
 It builds for `x86_64-linux` only. ROCm is experimental. What CI does with each
 package:
@@ -139,8 +139,8 @@ place of that library's version.
 
 ## License
 
-This packaging flake is [MIT](./LICENSE). Upstream `unsloth` is Apache-2.0 and
-`unsloth-zoo` is LGPL-3.0-or-later; their `meta.license` is preserved as
-shipped by nixpkgs. Upstream's LICENSE file for `unsloth` states that the files
-under `studio/` and `unsloth_cli/`, which are optional to install, are
-AGPL-3.0.
+This packaging flake is [MIT](./LICENSE). The `meta.license` of both packages
+is inherited from nixpkgs: Apache-2.0 and AGPL-3.0-only for `unsloth`, and
+LGPL-3.0-or-later, AGPL-3.0-only and MIT for `unsloth-zoo`. Upstream's LICENSE
+file for `unsloth` states that the files under `studio/` and `unsloth_cli/`,
+which are optional to install, are AGPL-3.0.

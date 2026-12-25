@@ -2,12 +2,6 @@
 # pythonPackagesExtensions so it composes with EVERY python3 the consuming
 # nixpkgs builds — at any accelerator config (CPU / cudaSupport / rocmSupport).
 #
-# `src`, `version` and the setuptools-scm pretend-version are replaced,
-# `dependencies` and `pythonRelaxDeps` are extended, and unsloth-zoo's `patches`
-# (dont-require-unsloth.patch) are dropped. nixpkgs' own `postPatch` (strips the
-# AGPL-licensed CLI/Studio/MOE kernels, narrows the datasets guard; its
-# setuptools unpin is dropped, since git main moves those pins and the build
-# skips pypa's dependency check), `pythonRemoveDeps` and `meta` are INHERITED.
 # `accelerate` is rebuilt with its tests off, so it and what depends on it build
 # from source. The rest of the dependency stack stays exactly as nixpkgs ships
 # it, substituted from cache.nixos.org.
@@ -70,6 +64,7 @@ in
         # cannot infer the version the PyPI sdist exposes — pin it explicitly.
         env = (old.env or { }) // {
           SETUPTOOLS_SCM_PRETEND_VERSION = v.unsloth-zoo.version;
+          # why: the import check refuses on a build host with a loaded GPU driver.
           CUDA_VISIBLE_DEVICES = "-1";
         };
 
@@ -113,6 +108,7 @@ in
 
         env = (old.env or { }) // {
           SETUPTOOLS_SCM_PRETEND_VERSION = v.unsloth.version;
+          # why: the import check refuses on a build host with a loaded GPU driver.
           CUDA_VISIBLE_DEVICES = "-1";
         };
 
