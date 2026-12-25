@@ -15,9 +15,8 @@ carries the CUDA environment and Jupyter. `nix develop .#cpu` and
 
 `nix flake check` runs the evaluation checks, the standard's conformance check
 and the schema check, with no heavy build. It evaluates the CUDA and ROCm
-environments and builds only the CPU environment. In that build `unsloth`,
-`unsloth-zoo`, `accelerate` and the packages that depend on it build from
-source. The rest is substituted from `cache.nixos.org`.
+environments and builds only the CPU environment. In that build `unsloth` and
+`unsloth-zoo` build from source. The rest is substituted from `cache.nixos.org`.
 
 What each check covers is in [COMPATIBILITY.md](COMPATIBILITY.md).
 

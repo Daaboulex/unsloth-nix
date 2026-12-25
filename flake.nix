@@ -111,8 +111,8 @@
           in
           {
             # ONLY the CPU env is a built check: CI builds the git-overridden
-            # unsloth + unsloth-zoo, accelerate and what depends on it from
-            # source. The rest is the cached default-config builds.
+            # unsloth + unsloth-zoo from source. The rest is the cached
+            # default-config builds.
             packages.cpu = e.cpuEnv;
 
             checks = {

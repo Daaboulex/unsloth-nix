@@ -2,9 +2,8 @@
 # pythonPackagesExtensions so it composes with EVERY python3 the consuming
 # nixpkgs builds — at any accelerator config (CPU / cudaSupport / rocmSupport).
 #
-# `accelerate` is rebuilt with its tests off, so it and what depends on it build
-# from source. The rest of the dependency stack stays exactly as nixpkgs ships
-# it, substituted from cache.nixos.org.
+# The dependency stack stays exactly as nixpkgs ships it, substituted from
+# cache.nixos.org.
 #
 # The pinned revs + hashes are the single source of truth in ./version.json,
 # bumped daily by scripts/update.sh.
@@ -55,7 +54,7 @@ in
   unslothPython = final.python3;
 
   pythonPackagesExtensions = (prev.pythonPackagesExtensions or [ ]) ++ [
-    (pyfinal: pyprev: {
+    (_pyfinal: pyprev: {
       unsloth-zoo = pyprev.unsloth-zoo.overridePythonAttrs (old: {
         inherit (v.unsloth-zoo) version;
         src = mkSrc "unsloth-zoo" v.unsloth-zoo;
@@ -69,23 +68,8 @@ in
         };
 
         pypaBuildFlags = (old.pypaBuildFlags or [ ]) ++ [ "--skip-dependency-check" ];
-        dependencies = (old.dependencies or [ ]) ++ [ pyfinal.einops ];
         pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "certifi" ];
         postPatch = dropBuildSystemUnpin "unsloth-zoo" old.postPatch;
-      });
-
-      # We override accelerate ONLY to escape its test suite, which is flaky inside
-      # the nix build sandbox: multi-process Gloo races (two CUDA-env builds on
-      # 2026-06-10) and a numerically fragile gradient-sync assertion in
-      # test_sync.py (2026-06-18 -- gradients within rtol=1e-3 when asserted
-      # out-of-sync). Disabling test files one at a time is whack-a-mole: the
-      # override forces a from-source rebuild that re-runs the WHOLE upstream
-      # suite, so the next fragile test breaks the next daily bump (it just did).
-      # We change none of accelerate's code, so re-running upstream's tests adds
-      # only fragility -- skip the check phase entirely. accelerate's real
-      # correctness is already gated by nixpkgs' own Hydra build.
-      accelerate = pyprev.accelerate.overridePythonAttrs (_old: {
-        doCheck = false;
       });
 
       unsloth = pyprev.unsloth.overridePythonAttrs (old: {
@@ -97,14 +81,7 @@ in
           final.lib.replaceStrings
             [ ''__version__ = "${v.unsloth.version}"'' ]
             [ ''__version__ = "${sourceVersion v.unsloth.version}"'' ]
-            (dropBuildSystemUnpin "unsloth" old.postPatch)
-          + ''
-
-            substituteInPlace unsloth/import_fixes.py \
-              --replace-fail \
-                'os.environ.get("UNSLOTH_SKIP_TORCHVISION_CHECK", "0")' \
-                'os.environ.get("UNSLOTH_SKIP_TORCHVISION_CHECK", "1")'
-          '';
+            (dropBuildSystemUnpin "unsloth" old.postPatch);
 
         env = (old.env or { }) // {
           SETUPTOOLS_SCM_PRETEND_VERSION = v.unsloth.version;

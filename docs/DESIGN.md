@@ -27,20 +27,11 @@ in [version.json](../version.json).
 
 ## What differs from nixpkgs
 
-Four things differ from the nixpkgs packages.
+`unsloth` and `unsloth-zoo` come from `main`. Every other package is the
+unchanged nixpkgs build.
 
-`accelerate` is rebuilt with its tests off, so it and every package that
-depends on it build from source. The packages that do not depend on it are the
-unchanged nixpkgs builds. Its test suite is flaky inside the Nix build sandbox:
-multi-process Gloo races in two CUDA environment builds on 2026-06-10, and a
-numerically fragile gradient-sync assertion in `test_sync.py` on 2026-06-18.
-None of `accelerate`'s code is changed.
-
-`unsloth` skips its torchvision version check unless
-`UNSLOTH_SKIP_TORCHVISION_CHECK=0` is set.
-
-Both packages are built with `CUDA_VISIBLE_DEVICES=-1`, because their import
-check refuses on a build host with a GPU driver loaded.
+Both are built with `CUDA_VISIBLE_DEVICES=-1`, because their import check
+refuses on a build host with a GPU driver loaded.
 
 `overlays.default` also applies every temporary nixpkgs fix under `overlays/`.
 
@@ -75,7 +66,7 @@ Each of the three instances sets `allowUnfree`.
 | Output | What |
 |---|---|
 | `packages.default`, `packages.cuda` | CUDA Python environment (primary, NVIDIA GPU) |
-| `packages.cpu` | CPU Python environment, built in CI: `unsloth`, `unsloth-zoo`, `accelerate` and the packages that depend on it build from source, the rest is substituted from `cache.nixos.org` |
+| `packages.cpu` | CPU Python environment, built in CI: `unsloth` and `unsloth-zoo` build from source, the rest is substituted from `cache.nixos.org` |
 | `packages.rocm` | ROCm Python environment (AMD GPU, experimental, see [COMPATIBILITY.md](COMPATIBILITY.md)) |
 | `devShells.default`, `devShells.cpu`, `devShells.rocm` | the environment and the lint hooks. `default` is the CUDA one and adds Jupyter |
 | `apps.default` | `unsloth-demo`: assert CUDA and print the stack |

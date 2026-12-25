@@ -118,8 +118,8 @@ A one-off build that passes the cache on the command line is in
 - ROCm may fail to evaluate on a given nixpkgs pin. Unsloth's hard
   dependencies, `xformers` and `bitsandbytes`, are CUDA-centric, and ROCm
   support across the stack is still maturing in nixpkgs.
-- Not everything comes from a cache. `unsloth`, `unsloth-zoo`, `accelerate` and
-  the packages that depend on `accelerate` build from source.
+- Not everything comes from a cache. `unsloth` and `unsloth-zoo` build from
+  source.
 - The demo checks for an NVIDIA GPU only and exits with an error without one.
 
 ## When something does not work
