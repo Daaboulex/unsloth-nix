@@ -15,18 +15,8 @@
     "machine-learning"
   ],
   "upstream": {
-    "type": "custom",
-    "url": "https://github.com/unslothai/unsloth.git",
-    "branch": "main"
+    "type": "custom"
   },
-  "packageFile": "version.json",
-  "versionScheme": "rev-only",
-  "hashes": [
-    {
-      "field": "hash",
-      "file": "version.json"
-    }
-  ],
   "platforms": {
     "aarch64-linux": "unsloth-zoo depends on torchao, which nixpkgs marks bad on aarch64-linux"
   }
