@@ -120,6 +120,10 @@ A one-off build that passes the cache on the command line is in
   support across the stack is still maturing in nixpkgs.
 - Not everything comes from a cache. `unsloth` and `unsloth-zoo` build from
   source.
+- Saving a model as GGUF needs llama.cpp, which the environments do not carry.
+  Point `UNSLOTH_LLAMA_CPP_PATH` at a folder that holds `llama-quantize` and
+  `convert_hf_to_gguf.py`. Without it Unsloth downloads a prebuilt llama.cpp,
+  which NixOS does not start, or asks for a compiler.
 - The demo checks for an NVIDIA GPU only and exits with an error without one.
 
 ## When something does not work
